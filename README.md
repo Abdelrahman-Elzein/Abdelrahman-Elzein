@@ -118,6 +118,27 @@ A hands-on SOAR automation lab integrating Wazuh SIEM/XDR, Shuffle SOAR, TheHive
 
 [![View Project](https://img.shields.io/badge/View_Project-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Abdelrahman-Elzein/Wazuh-TheHive-Shuffle-SOAR-Automation)
 
+
+### Splunk + Active Directory + Shuffle SOAR – Analyst-Approved Account Containment
+
+A hands-on SOAR automation lab integrating Splunk Enterprise, Windows Security event logs, Shuffle Cloud, a local Shuffle Orborus worker, Active Directory, Slack, and a Windows 10 domain-joined endpoint.
+
+**Implementation:**
+- Deployed Splunk Enterprise on Ubuntu 24.04 and configured Splunk Universal Forwarders on the Windows 10 endpoint and Windows Server 2016 Domain Controller to collect Windows Security event logs in a dedicated `aelzein-ad` index.
+- Developed an SPL detection query for successful Windows logon events (Event ID 4624, Logon Types 7 and 10), excluding local/loopback sources and the organization's authorized RDP IP range (`192.168.8.30–192.168.8.45`).
+- Configured a scheduled Splunk alert to forward matching event details to Shuffle Cloud through a webhook.
+- Built a hybrid Shuffle architecture using a local Orborus worker to execute Active Directory response actions against the on-premises Domain Controller without exposing internal services to the public internet.
+- Integrated Slack alerts containing detection details and analyst Approve/Decline links, implemented through a custom decision webhook.
+- Automated the approval path to disable the selected Active Directory account, verify the `ACCOUNTDISABLED` flag through a follow-up user-attributes query, and send a Slack confirmation.
+- Implemented the decline path to leave the account enabled and send a Slack warning requesting further investigation and monitoring.
+- Validated both decision paths end to end, including successful account disablement, Windows login rejection, administrative account re-enablement, and the declined-response workflow.
+
+**Implementation Note:** During testing, the approval links delivered through Shuffle's built-in User Input email flow did not reliably resume the waiting workflow. The callback URLs copied directly from the User Input node's execution debugger worked when opened manually, but that required an extra debugger step. For a cleaner, single-click analyst decision directly from Slack, I implemented a separate decision webhook using `decision=approve` and `decision=decline` URL parameters instead.
+
+**Technologies:** Splunk Enterprise, Splunk Universal Forwarder, SPL, Windows Security Event Logs, Shuffle SOAR, Shuffle Orborus, Docker, Active Directory, Windows Server 2016, Windows 10, Slack, Webhooks, REST API.
+
+[![View Project](https://img.shields.io/badge/View_Project-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Abdelrahman-Elzein/Splunk-Active-Directory-Shuffle-SOAR-Automation)
+
 ---
 
 ## 🧪 Hands-on Training & Labs
