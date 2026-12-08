@@ -133,7 +133,7 @@ A hands-on SOAR automation lab integrating Splunk Enterprise, Windows Security e
 - Implemented the decline path to leave the account enabled and send a Slack warning requesting further investigation and monitoring.
 - Validated both decision paths end to end, including successful account disablement, Windows login rejection, administrative account re-enablement, and the declined-response workflow.
 
-**Technologies:** Splunk Enterprise, Splunk Universal Forwarder, SPL, Windows Security Event Logs, Shuffle SOAR, Shuffle Orborus, Docker, Active Directory, Windows Server 2016, Windows 10, Slack, Webhooks, REST API.
+**Technologies:** Splunk Enterprise & Universal Forwarder, SPL, Shuffle SOAR, Active Directory, Windows Server 2016 / Windows 10, Slack, Webhooks, REST API.
 
 [![View Project](https://img.shields.io/badge/View_Project-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Abdelrahman-Elzein/Splunk-Active-Directory-Shuffle-SOAR-Automation)
 
